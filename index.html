@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof Of Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: #f4f2ee;
+      color: #1a1a1a;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 0;
+      padding: 3rem;
+      text-align: center;
+    }
+
+
+    .hero h1 {
+      margin: 0;
+      max-width: 100%;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.5rem, 10vw, 9rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+
+    .hero .tag {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 5vw, 2.75rem);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 4rem) clamp(4rem, 12vh, 10rem);
+    }
+
+    .cell {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      isolation: isolate;
+      background: #e8e4de;
+    }
+
+    .cell img {
+      position: relative;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #0a0a0a;
+    }
+
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2.25rem, 6vw, 4rem) clamp(0.75rem, 2vw, 1.25rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Proof Of Work</h1>
+    <p class="tag">My Works</p>
+  </header>
+
+  <main class="grid">
+    <div class="cell">
+      <img src="https://images.pexels.com/photos/8467429/pexels-photo-8467429.jpeg" alt="Ethereal Dreams" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.pexels.com/photos/33276110/pexels-photo-33276110.jpeg" alt="Midnight Bloom" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.pexels.com/photos/3378993/pexels-photo-3378993.jpeg" alt="Golden Hour" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.pexels.com/photos/1231258/pexels-photo-1231258.jpeg" alt="Urban Solace" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1558865869-c93f6f8482af?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGFlc3RoZXRpY3xlbnwwfHwwfHx8MA%3D%3D" alt="Velvet Skies" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1541331270253-b7cb940d4e1a?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjR8fGFlc3RoZXRpY3xlbnwwfHwwfHx8MA%3D%3D" alt="Serene Moments" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1562157697-74f3f1deab4f?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTI4fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Neon Reflections" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTY3fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Ocean Whispers" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1601047656464-f4e7621681bf?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjI4fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Pastel Paradise" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1596806906801-d328b0c8bcc6?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE2fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Silent Poetry" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1596805892053-7c2180568a1f?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjA4fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Mystic Haze" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/flagged/photo-1565666680395-793cc9d1afe3?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjAzfHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Lunar Glow" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1536621796770-f31c101df927?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzU1fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Amber Essence" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1572566201797-81b5e325dd6c?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzQ3fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Frosted Glass" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1617972883136-c4deaaed0f9c?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzI3fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Wabi Sabi" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1535083252457-6080fe29be45?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzIzfHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Azure Horizon" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://plus.unsplash.com/premium_photo-1728014305999-2515a0b4f575?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzI1fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Bloom &amp; Decay" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1608922804825-b546ae16006b?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzEwfHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Monochrome Magic" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1501426026826-31c667bdf23d?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjkxfHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Wild &amp; Free" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="cell">
+      <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjc2fHxhZXN0aGV0aWN8ZW58MHx8MHx8fDA%3D" alt="Soft Focus" width="800" height="600" loading="lazy" />
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis();
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    const cells = document.querySelectorAll(".cell");
+    cells.forEach((cell, i) => {
+      cell.style.zIndex = String(cells.length - i);
+
+      const loader = cell.querySelector(".loader");
+      const fall = window.innerHeight * 2 + gsap.utils.random(0, 400);
+
+      gsap.to(loader, {
+        x: gsap.utils.random(-100, 100),
+        y: fall,
+        rotation: gsap.utils.random(-180, 180),
+        duration: 1.35,
+        ease: "power3.in",
+        scrollTrigger: {
+          trigger: cell,
+          start: "top 80%",
+          once: true,
+        },
+        onComplete: () => loader.remove(),
+      });
+    });
+
+  </script>
+</body>
+</html>
